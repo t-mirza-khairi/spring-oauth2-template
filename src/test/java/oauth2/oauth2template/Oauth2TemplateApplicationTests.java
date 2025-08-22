@@ -1,0 +1,13 @@
+package oauth2.oauth2template;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class Oauth2TemplateApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}
