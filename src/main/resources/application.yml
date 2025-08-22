@@ -1,1 +1,55 @@
-spring.application.name=oauth2-template
+spring:
+  application:
+    name: oauth2-template
+  datasource:
+    url: jdbc:postgresql://localhost:5432/oauth2
+    driver-class-name: org.postgresql.Driver
+    username: mirza
+    password: mirza
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      validation-timeout: 5000
+      leak-detection-threshold: 60000
+  jpa:
+    hibernate:
+      ddl-auto: create-only
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id:
+            client-secret:
+            scope:
+              - openid
+              - profile
+              - email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            client-name: Google
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+            user-name-attribute: sub
+
+google-oauth:
+  jwt:
+    expiration: 15m
+    refresh-token-expiration: 7d
+    issuer: dompetku.com
+    secret-key: 68MgtfdqHq58HejVmW0s/eAg5fLgYzF3gnS2V7PobQvE0SEm2hVJN2JWe5/ljJ18Id8UtkvVvigIVz+W+yQ0aQ==
+  oauth2:
+    frontend-redirect-url: http://localhost:3000/auth/oauth-callback
+    frontend-error-url: http://localhost:3000/auth/login
+

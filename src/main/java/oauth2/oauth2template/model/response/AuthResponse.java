@@ -1,4 +1,10 @@
 package oauth2.oauth2template.model.response;
 
-public class AuthResponse {
+import lombok.Builder;
+
+@Builder
+public record AuthResponse(
+    String accessToken,
+    String refreshToken
+) {
 }

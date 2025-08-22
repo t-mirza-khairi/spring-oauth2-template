@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: oauth2
+    environment:
+      POSTGRES_USER: mirza
+      POSTGRES_PASSWORD: mirza
+      POSTGRES_DB: oauth2
+    ports:
+      - "5432:5432"
+    volumes:
+      - oauth2-data:/var/lib/postgresql/data
+    networks:
+      - oauth-net
+
+volumes:
+  oauth2-data:
+
+networks:
+  oauth-net:
+    driver: bridge

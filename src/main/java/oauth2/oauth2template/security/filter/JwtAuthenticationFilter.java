@@ -2,8 +2,6 @@ package oauth2.oauth2template.security.filter;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.ServletRequest;
-import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.NonNull;
@@ -22,7 +20,7 @@ import java.io.IOException;
 
 @Configuration
 @RequiredArgsConstructor
-public class JwtAuthenticaionFilter implements OncePerRequestFilter {
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final HandlerExceptionResolver handlerExceptionResolver;
     private final UserDetailsService userDetailsService;
@@ -48,7 +46,7 @@ public class JwtAuthenticaionFilter implements OncePerRequestFilter {
              var userDetails = this.userDetailsService.loadUserByUsername(userId);
 
              if (jwtService.isTokenValid(jwt, userDetails)) {
-                 var authToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities()));
+                 var authToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                  authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                  SecurityContextHolder.getContext().setAuthentication(authToken);
              }
